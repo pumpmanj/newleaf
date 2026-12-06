@@ -15,12 +15,25 @@ a{color:#2E6B17}a:hover{color:#1F4D0E}
 .two{grid-template-columns:1fr !important}
 .sec{padding-top:80px !important;padding-bottom:80px !important}
 }
+
+.menu-btn{display:none}
+@media (max-width:760px){
+nav{position:relative}
+.navwrap{flex-wrap:nowrap !important}
+.navwrap>a>span>span:last-child{display:none}
+.navright>a[href="/quote"]{padding:0 16px !important;font-size:14px}
+.navlinks{display:none !important}
+nav.open .navlinks{display:flex !important;position:absolute;left:0;right:0;top:100%;z-index:20;flex-direction:column;align-items:stretch !important;gap:0 !important;background:#FBFBF8;padding:4px 24px 16px;border-bottom:1px solid rgba(19,33,14,.1);box-shadow:0 20px 40px rgba(19,33,14,.08)}
+nav.open .navlinks a{min-height:52px;border-bottom:1px solid rgba(19,33,14,.08) !important;font-size:17px}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:#EEF1EA;color:#13210E;cursor:pointer}
+footer a{min-height:40px;display:flex !important;align-items:center}
+}
 </style>
 </head>
 <body>
 <div style="background: #FBFBF8; color: #13210E; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden">
 <nav style="font-family: Inter, system-ui, sans-serif; color: #13210E; background: rgba(251,251,248,0.92); border-bottom: 1px solid rgba(19,33,14,0.08)">
-<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
+<div class="navwrap" style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px">
 <a href="/" style="display: flex; align-items: center; gap: 12px; color: #13210E; text-decoration: none">
 <img src="/leaf-mark.jpg" alt="New Leaf leaf mark" style="width: 40px; height: 40px; border-radius: 50%">
 <span style="display: flex; flex-direction: column; line-height: 1.1">
@@ -28,13 +41,13 @@ a{color:#2E6B17}a:hover{color:#1F4D0E}
 <span style="font-size: 12px; color: #5C6655; font-weight: 500">Property Services</span>
 </span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px">
-<a href="/" aria-current="page" style="color: #13210E; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid #6DB33F">Home</a>
-<a href="/lawn-care" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Lawn care</a>
-<a href="/hydroseeding" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Hydroseeding</a>
-<a href="/members" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Members</a>
-<a href="/about" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">About</a>
-<a href="/quote" style="margin-left: 4px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #2E6B17; color: #FFFFFF; font-weight: 600; text-decoration: none">Free quote</a>
+<div class="navright" style="display: flex; align-items: center; gap: 8px"><div class="navlinks" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px">
+<a class="nl" href="/" aria-current="page" style="color: #13210E; font-weight: 600; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; border-bottom: 2px solid #6DB33F">Home</a>
+<a class="nl" href="/lawn-care" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Lawn care</a>
+<a class="nl" href="/hydroseeding" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Hydroseeding</a>
+<a class="nl" href="/members" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Members</a>
+<a class="nl" href="/about" style="color: #4B5646; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">About</a>
+</div><a href="/quote" style="margin-left: 4px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #2E6B17; color: #FFFFFF; font-weight: 600; text-decoration: none">Free quote</a><button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="var n=this.closest('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </div>
 </nav>
